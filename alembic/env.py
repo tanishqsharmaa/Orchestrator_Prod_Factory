@@ -29,17 +29,15 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # ── Target metadata ───────────────────────────────────────────────────────────
-# Import Base *after* all ORM models have been imported so that
-# Base.metadata contains every table definition.
-#
-# During Sprint 0 the ORM models are stubs, so we import a minimal Base.
-# Sprint 1 will replace this with the real ORM Base after models are built.
-try:
-    from prod_factory.persistence.database import Base
+# Import models package *first* so all ORM classes are registered with
+# Base.metadata before Alembic introspects it.  Alembic autogenerate compares
+# Base.metadata against the live DB schema to detect table drift.
+import prod_factory.persistence.models  # noqa: E402, F401
+from prod_factory.persistence.database import Base  # noqa: E402
 
-    target_metadata = Base.metadata
-except ImportError:  # pragma: no cover — models not yet built in Sprint 0
-    target_metadata = None  # type: ignore[assignment]
+target_metadata = Base.metadata
+
+
 
 
 # ── Offline migrations ────────────────────────────────────────────────────────

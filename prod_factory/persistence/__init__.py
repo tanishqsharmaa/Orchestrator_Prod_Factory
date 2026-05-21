@@ -5,6 +5,7 @@ from prod_factory.persistence.database import (
     check_connection,
     create_engine,
     create_session_factory,
+    db_session,
     get_async_session,
 )
 from prod_factory.persistence.event_log import EventLogger
@@ -15,6 +16,7 @@ __all__ = [
     "check_connection",
     "create_engine",
     "create_session_factory",
+    "db_session",
     "get_async_session",
     "EventLogger",
     "ProjectRepository",
