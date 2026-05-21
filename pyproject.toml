@@ -129,10 +129,7 @@ exclude = ["alembic/"]
 module = ["aiofiles.*", "aiolimiter.*", "factory_boy.*"]
 ignore_missing_imports = true
 
-# ── Pytest ─────────────────────────────────────────────────────────────────────
-
 [tool.pytest.ini_options]
-asyncio_mode = "auto"
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers"]
 markers = [
