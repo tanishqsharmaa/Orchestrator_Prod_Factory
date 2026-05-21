@@ -110,7 +110,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "T20"]
-"alembic/**" = ["D"]
+"alembic/**" = ["D", "E501"]
 "prod_factory/cli/commands/**" = ["E501"]
 "prod_factory/orchestrator/*.py" = ["E501"]
 "prod_factory/agents/*.py" = ["E501"]

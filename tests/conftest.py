@@ -7,17 +7,18 @@ belong in the relevant ``tests/<suite>/conftest.py``.
 
 from __future__ import annotations
 
-import asyncio
+from collections.abc import AsyncGenerator
 from pathlib import Path
-from typing import AsyncGenerator
 
 import pytest
-import pytest_anyio
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from prod_factory.config.settings import AppSettings
-from prod_factory.persistence.database import Base, create_engine, create_session_factory
-
+from prod_factory.persistence.database import (
+    Base,
+    create_engine,
+    create_session_factory,
+)
 
 # ── Event loop ────────────────────────────────────────────────────────────────
 
@@ -71,9 +72,10 @@ async def db_session(db_engine) -> AsyncGenerator[AsyncSession, None]:  # type: 
     Each test gets its own transaction that is rolled back after the test
     so the database stays clean.
     """
-    session_factory: async_sessionmaker[AsyncSession] = create_session_factory(db_engine)
-    async with session_factory() as session:
+    factory: async_sessionmaker[AsyncSession] = create_session_factory(db_engine)
+    async with factory() as session:
         yield session
+
 
 
 # ── Workspace ─────────────────────────────────────────────────────────────────
