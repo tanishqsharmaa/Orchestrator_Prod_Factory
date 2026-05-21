@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -30,7 +30,9 @@ class EventRecord(BaseModel):
     """
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4)
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(
+        default_factory=lambda: datetime.now(UTC)
+    )
     project_id: uuid.UUID
     task_id: uuid.UUID | None = None
     event_type: EventType

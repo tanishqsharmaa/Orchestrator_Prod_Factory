@@ -112,32 +112,37 @@ class VerificationStatus(StrEnum):
     """Verification outcome for a task artifact."""
 
     PENDING = "PENDING"
-    PASSED = "PASSED"
-    FAILED = "FAILED"
+    PASS = "PASS"
+    FAIL = "FAIL"
     SKIPPED = "SKIPPED"
 
 
 class EventType(StrEnum):
-    """Structured event types written to the append-only JSONL event log."""
+    """Structured event types written to the append-only JSONL event log.
+
+    ``AI_PROMPT`` and ``AI_RESPONSE`` are emitted at DEBUG level only and
+    are written to ``ai_trace.log``, not the main ``events.jsonl``.
+    """
 
     PROJECT_CREATED = "PROJECT_CREATED"
     PROJECT_STATE_CHANGED = "PROJECT_STATE_CHANGED"
     PLAN_GENERATED = "PLAN_GENERATED"
-    PLAN_APPROVED = "PLAN_APPROVED"
-    PLAN_REJECTED = "PLAN_REJECTED"
-    TASK_DISPATCHED = "TASK_DISPATCHED"
+    USER_APPROVED = "USER_APPROVED"
+    USER_REJECTED = "USER_REJECTED"
+    TASK_STARTED = "TASK_STARTED"
     TASK_COMPLETED = "TASK_COMPLETED"
     TASK_FAILED = "TASK_FAILED"
-    TASK_SKIPPED = "TASK_SKIPPED"
     TASK_RETRY = "TASK_RETRY"
-    REVISION_STARTED = "REVISION_STARTED"
-    REVISION_COMPLETED = "REVISION_COMPLETED"
+    TASK_SKIPPED = "TASK_SKIPPED"
+    MODEL_FALLBACK = "MODEL_FALLBACK"
     VERIFICATION_PASSED = "VERIFICATION_PASSED"
     VERIFICATION_FAILED = "VERIFICATION_FAILED"
-    HUMAN_ESCALATION = "HUMAN_ESCALATION"
+    REVISION_STARTED = "REVISION_STARTED"
+    REVISION_COMPLETED = "REVISION_COMPLETED"
     ASSEMBLY_STARTED = "ASSEMBLY_STARTED"
     ASSEMBLY_COMPLETED = "ASSEMBLY_COMPLETED"
-    PROJECT_COMPLETED = "PROJECT_COMPLETED"
+    AI_PROMPT = "AI_PROMPT"    # DEBUG level only
+    AI_RESPONSE = "AI_RESPONSE"  # DEBUG level only
 
 
 class LogLevel(StrEnum):

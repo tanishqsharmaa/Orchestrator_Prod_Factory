@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
-from typing import Any
+from datetime import UTC, datetime
+from typing import Any, Final
 
 from pydantic import BaseModel, Field
 
@@ -15,6 +15,33 @@ from prod_factory.domain.enums import (
     TaskType,
     VerificationStatus,
 )
+
+# ── Canonical TaskType → AgentRole mapping (C-2) ──────────────────────────────
+# This is the SOLE authority for which AgentRole a task carries.
+# OrchestratorEngine.import_plan() and run_plan() both overwrite each
+# TaskSpec.agent_role using this table — the model's assignment is advisory only.
+
+TASK_TYPE_TO_AGENT_ROLE: Final[dict[TaskType, AgentRole]] = {
+    TaskType.PLANNING: AgentRole.PLANNER,
+    TaskType.REQUIREMENTS_ANALYSIS: AgentRole.PLANNER,
+    TaskType.SYSTEM_ARCHITECTURE: AgentRole.PLANNER,
+    TaskType.UI_DESIGN: AgentRole.FRONTEND_DEV,
+    TaskType.FRONTEND_CODEGEN: AgentRole.FRONTEND_DEV,
+    TaskType.BACKEND_CODEGEN: AgentRole.BACKEND_DEV,
+    TaskType.API_IMPL: AgentRole.BACKEND_DEV,
+    TaskType.BUSINESS_LOGIC: AgentRole.BACKEND_DEV,
+    TaskType.SCHEMA_DESIGN: AgentRole.BACKEND_DEV,
+    TaskType.TEST_GENERATION: AgentRole.TESTER,
+    TaskType.SECURITY_REVIEW: AgentRole.SECURITY_REVIEWER,
+    TaskType.DEVOPS_SCRIPTS: AgentRole.DEVOPS_ENGINEER,
+    TaskType.DOCUMENTATION: AgentRole.TECHNICAL_WRITER,
+    TaskType.VERIFICATION_REVISION: AgentRole.REVISION_AGENT,
+    TaskType.ASSEMBLY_README: AgentRole.ASSEMBLER,
+}
+# RAG_RETRIEVAL and LONG_CONTEXT are routing variants — they are not separate
+# agent roles; they resolve to PLANNER for prompt purposes.
+# They are excluded from this table so that any plan containing them at
+# import time triggers PlanValidationError (the model should not generate them).
 
 
 class Task(BaseModel):
@@ -39,11 +66,13 @@ class Task(BaseModel):
     output_path: str | None = None
     output_content: str | None = None
     verification_status: VerificationStatus = VerificationStatus.PENDING
-    verification_errors: list[dict[str, Any]] = Field(default_factory=list)
+    verification_errors: list[Any] = Field(default_factory=list)
     error_message: str | None = None
     started_at: datetime | None = None
     completed_at: datetime | None = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(UTC)
+    )
 
     # Dependencies stored as a list of task IDs (UUIDs)
     dependency_ids: list[uuid.UUID] = Field(default_factory=list)

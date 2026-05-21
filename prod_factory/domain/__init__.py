@@ -36,6 +36,7 @@ from prod_factory.domain.project import (
     ProjectSummary,
 )
 from prod_factory.domain.task import (
+    TASK_TYPE_TO_AGENT_ROLE,
     SubprocessResult,
     Task,
     TaskOutput,
@@ -75,6 +76,7 @@ __all__ = [
     "ProjectStatus",
     "ProjectSummary",
     # Task
+    "TASK_TYPE_TO_AGENT_ROLE",
     "SubprocessResult",
     "Task",
     "TaskOutput",

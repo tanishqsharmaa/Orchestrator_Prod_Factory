@@ -79,12 +79,16 @@ class DAGResult(BaseModel):
 class AssembleResult(BaseModel):
     """Return value of :meth:`OrchestratorEngine.run_assemble`."""
 
+    model_config = {"arbitrary_types_allowed": True}
+
     project_name: str
-    output_dir: str  # Path serialised as str for Pydantic v2 compatibility
+    output_dir: str  # Path serialised as str for JSON compatibility
     modules_assembled: int
     has_readme: bool
     has_skipped_dependencies: bool
-    manifest_path: str
+    """True when any task in the project is FAILED or SKIPPED."""
+    manifest_path: str  # Path serialised as str for JSON compatibility
 
     # internal IDs for cross-referencing in tests
     assembled_task_ids: list[uuid.UUID] = Field(default_factory=list)
+

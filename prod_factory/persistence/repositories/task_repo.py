@@ -95,10 +95,9 @@ class TaskRepository:
                 output_path=task.output_path,
                 output_content=task.output_content,
                 verification_status=task.verification_status.value,
-                verification_errors=[
-                    ve.model_dump()  # type: ignore[attr-defined]
-                    for ve in task.verification_errors
-                ],
+                verification_errors=list(task.verification_errors),
+
+
 
 
                 error_message=task.error_message,
