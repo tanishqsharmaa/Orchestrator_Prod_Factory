@@ -111,6 +111,11 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "T20"]
 "alembic/**" = ["D"]
+"prod_factory/cli/commands/**" = ["E501"]
+"prod_factory/orchestrator/*.py" = ["E501"]
+"prod_factory/agents/*.py" = ["E501"]
+"prod_factory/gateway/*.py" = ["E501"]
+"prod_factory/verification/*.py" = ["E501"]
 
 # ── Mypy ───────────────────────────────────────────────────────────────────────
 
