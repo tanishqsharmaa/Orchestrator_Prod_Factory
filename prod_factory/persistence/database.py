@@ -52,6 +52,7 @@ def create_engine(database_url: str) -> AsyncEngine:
 
     Returns:
         A ready-to-use :class:`AsyncEngine` with WAL mode enabled.
+
     """
     engine = create_async_engine(
         database_url,
@@ -78,6 +79,7 @@ def create_session_factory(engine: AsyncEngine) -> async_sessionmaker[AsyncSessi
     Returns:
         An :class:`async_sessionmaker` that produces :class:`AsyncSession`
         instances with ``expire_on_commit=False`` (safe for async use).
+
     """
     return async_sessionmaker(
         bind=engine,
@@ -101,6 +103,7 @@ async def get_async_session(
 
     Yields:
         An :class:`AsyncSession` scoped to a single request/operation.
+
     """
     async with session_factory() as session:
         yield session
@@ -120,6 +123,7 @@ async def check_connection(engine: AsyncEngine) -> bool:
 
     Returns:
         ``True`` on success, ``False`` on any exception.
+
     """
     try:
         async with engine.connect() as conn:
